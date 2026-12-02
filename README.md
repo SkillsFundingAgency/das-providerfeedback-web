@@ -41,18 +41,24 @@ In order to run this solution locally you will need the following:
   },
   "ProviderFeedbackWeb": {
     "ShowReviewNotice": true,
-    "ReviewNoticeDate": "March/April 2025"
+    "ReviewNoticeDate": "March/April 2024"
   }
 }
 ```
+#### Configuration order - settings are loaded in this order, with each one overriding the one before:
+
+1. `appsettings.json` - defaults and the settings needed to connect to Azurite
+2. The `Configuration` table in Azurite - shared service settings (rows below)
+3. `appsettings.Development.json` - local overrides
+4. Environment variables - explicit overrides
+
 * **Config** - You can find the latest config files in the [das-employer-config](https://github.com/SkillsFundingAgency/das-employer-config) repository:
     * `das-providerfeedback-web/SFA.DAS.ProviderFeedback.Web.json` - Row Key: `SFA.DAS.ProviderFeedback.Web_1.0`
     * `das-shared-config/SFA.DAS.Provider.DfeSignIn.json` - Row Key: `SFA.DAS.Provider.DfeSignIn_1.0`
 
     Partition Key for both: `LOCAL`
 
-    Either add each row to the `Configuration` table in Azurite (e.g. via Azure Storage Explorer) with the JSON as the `Data` value, or put the config directly in your local `appsettings.json`. Either will work.
-
+    Add each row to the `Configuration` table in Azurite (e.g. via Azure Storage Explorer) with the JSON as the `Data` value. To override a value locally, put it in `appsettings.Development.json`.
 * **Outer API config** - In the `SFA.DAS.ProviderFeedback.Web` config row, set `ProviderFeedbackOuterApi.ApiBaseUrl` (and `SubscriptionKey` if pointing at a deployed environment) to your local or AT outer API.
 * **Redis** - If `ProviderFeedback.RedisConnectionString` is set in your local config, Redis must be running (e.g. `docker run -d -p 6379:6379 redis`), otherwise startup fails. Set it to `""` to skip Redis and use default data protection locally.
 * **DfE Sign-in** - There is no stub login. You need a DfE Sign-in test account with access to the provider service in the test environment.
@@ -61,7 +67,7 @@ In order to run this solution locally you will need the following:
 
 * Start Azurite, e.g. run `azurite` from a terminal, or let Visual Studio start it automatically
 * Solutions to run in conjunction - To get this solution running successfully you will also need the following solutions running:
-    * The Outer API [das-apim-endpoints](https://github.com/SkillsFundingAgency/das-apim-endpoints/tree/main/src/ProviderFeedback) should be available either running locally or accessible in an Azure tenancy.
+    * The Outer API [das-apim-endpoints](https://github.com/SkillsFundingAgency/das-apim-endpoints/tree/master/src/ProviderFeedback) should be available either running locally or accessible in an Azure tenancy.
     * The Inner API [das-apprentice-feedback-api](https://github.com/SkillsFundingAgency/das-apprentice-feedback-api) should be available either running locally or accessible in an Azure tenancy.
     * The Inner API [das-employer-feedback-api](https://github.com/SkillsFundingAgency/das-employer-feedback-api) [SFA.DAS.EmployerFeedback.Api] should be available either running locally or accessible in an Azure tenancy.
     * The Roatp API [das-roatp-api](https://github.com/SkillsFundingAgency/das-roatp-api) should be available either running locally or accessible in an Azure tenancy. This api is used to determine the provider's status.

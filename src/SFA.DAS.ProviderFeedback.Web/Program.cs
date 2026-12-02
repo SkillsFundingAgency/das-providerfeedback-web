@@ -12,7 +12,7 @@ using SFA.DAS.Validation.Mvc.Extensions;
 var builder = WebApplication.CreateBuilder(args);
 
 var isIntegrationTest = builder.Environment.EnvironmentName.Equals("IntegrationTest", StringComparison.CurrentCultureIgnoreCase);
-var rootConfiguration = builder.Configuration.LoadConfiguration(isIntegrationTest);
+var rootConfiguration = builder.Configuration.LoadConfiguration(builder.Environment, isIntegrationTest);
 
 builder.Services.AddOptions();
 
@@ -97,3 +97,6 @@ app.UseEndpoints(endpointBuilder =>
 });
 
 app.Run();
+
+[System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
+public partial class Program { }

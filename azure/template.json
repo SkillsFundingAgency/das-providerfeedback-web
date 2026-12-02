@@ -61,6 +61,9 @@
             "type": "string",
             "defaultValue": "[utcNow()]"
         },
+        "stubAuth": {
+            "type": "string"
+        },
         "cdnUrl": {
             "type": "string"
         },
@@ -218,6 +221,10 @@
                                 {
                                     "name": "APPLICATIONINSIGHTS_CONNECTION_STRING",
                                     "value": "[reference(concat(variables('appServiceName'), '-application-insights-', parameters('utcValue'))).outputs.ConnectionString.value]"
+                                },
+                                {
+                                    "name": "StubAuth",
+                                    "value": "[parameters('stubAuth')]"
                                 },
                                 {
                                     "name": "Cdn:Url",
